@@ -172,7 +172,7 @@ public class BytecodeViewer
         // Set the security manager
         try
         {
-            System.setSecurityManager(sm);
+            setSecurityManagerCompat(sm);
         }
         catch (Throwable t)
         {
@@ -835,5 +835,11 @@ public class BytecodeViewer
         {
             SwingUtilities.updateComponentTreeUI(w);
         }
+    }
+
+    @SuppressWarnings("removal")
+    private static void setSecurityManagerCompat(SecurityManager sm)
+    {
+        System.setSecurityManager(sm);
     }
 }
